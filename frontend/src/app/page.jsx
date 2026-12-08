@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/Input";
 import axios from "axios";
 import { Controller, useForm } from "react-hook-form";
 import { isEmail } from "validator";
+import { useSS } from "./custom";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 const api = axios.create({
@@ -15,6 +16,7 @@ const api = axios.create({
 
 const Page = () => {
   const [user, setUser] = useState(null);
+  const [count, setCount] = useSS(1);
   const [isSessionLoading, setIsSessionLoading] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [sessionError, setSessionError] = useState("");
@@ -45,7 +47,9 @@ const Page = () => {
           isMounted &&
           (!axios.isAxiosError(error) || error.response?.status !== 401)
         ) {
-          setSessionError("Unable to check your session. Please try signing in.");
+          setSessionError(
+            "Unable to check your session. Please try signing in.",
+          );
         }
       })
       .finally(() => {
@@ -191,6 +195,7 @@ const Page = () => {
       <Button type="submit" variant="outline" disabled={isSubmitting}>
         {isSubmitting ? "Signing in..." : "Sign in"}
       </Button>
+      <Button onClick={() => setCount((prev) => prev + 1)}>{count}</Button>
       {errors.root?.server && (
         <p role="alert" className="text-sm text-destructive">
           {errors.root.server.message}
